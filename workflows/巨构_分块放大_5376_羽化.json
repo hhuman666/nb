@@ -1,0 +1,3730 @@
+{
+ "id": "巨构_分块放大_5376_羽化",
+ "revision": 0,
+ "last_node_id": 82,
+ "last_link_id": 66,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadImage",
+   "pos": [
+    -1560,
+    -260
+   ],
+   "size": [
+    450,
+    520
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "image"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      1
+     ]
+    },
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "slot_index": 1,
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "巨构_Raw真实感_00001_.png"
+   ],
+   "title": "① 输入图（换成你要放大的那张）"
+  },
+  {
+   "id": 2,
+   "type": "UpscaleModelLoader",
+   "pos": [
+    -1060,
+    -260
+   ],
+   "size": [
+    420,
+    90
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model_name",
+     "name": "model_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "model_name"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "UPSCALE_MODEL",
+     "name": "UPSCALE_MODEL",
+     "type": "UPSCALE_MODEL",
+     "slot_index": 0,
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UpscaleModelLoader"
+   },
+   "widgets_values": [
+    "4x_NMKD-Superscale-SP_178000_G.pth"
+   ],
+   "title": "② 4× Superscale（少抹平）"
+  },
+  {
+   "id": 3,
+   "type": "ImageUpscaleWithModel",
+   "pos": [
+    -1060,
+    -130
+   ],
+   "size": [
+    300,
+    80
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "upscale_model",
+     "name": "upscale_model",
+     "type": "UPSCALE_MODEL",
+     "link": 2
+    },
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageUpscaleWithModel"
+   },
+   "widgets_values": [],
+   "title": "→ 10752×6144"
+  },
+  {
+   "id": 4,
+   "type": "ImageScaleBy",
+   "pos": [
+    -1060,
+    -10
+   ],
+   "size": [
+    300,
+    100
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 3
+    },
+    {
+     "localized_name": "upscale_method",
+     "name": "upscale_method",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "upscale_method"
+     }
+    },
+    {
+     "localized_name": "scale_by",
+     "name": "scale_by",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "scale_by"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      4,
+      9,
+      19,
+      22,
+      35,
+      48
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageScaleBy"
+   },
+   "widgets_values": [
+    "lanczos",
+    0.5
+   ],
+   "title": "③ → 5376×3072"
+  },
+  {
+   "id": 5,
+   "type": "SaveImage",
+   "pos": [
+    -1560,
+    300
+   ],
+   "size": [
+    460,
+    420
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 4
+    },
+    {
+     "localized_name": "filename_prefix",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "filename_prefix"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "巨构_放大底图"
+   ],
+   "title": "存一张放大底图（对比用）"
+  },
+  {
+   "id": 6,
+   "type": "UNETLoader",
+   "pos": [
+    1720,
+    -700
+   ],
+   "size": [
+    450,
+    130
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "unet_name",
+     "name": "unet_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "unet_name"
+     }
+    },
+    {
+     "localized_name": "weight_dtype",
+     "name": "weight_dtype",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "weight_dtype"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MODEL",
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      5
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "krea2_turbo_fp8_scaled.safetensors",
+    "default"
+   ],
+   "title": "Krea2 Turbo fp8"
+  },
+  {
+   "id": 7,
+   "type": "VAELoader",
+   "pos": [
+    1720,
+    -550
+   ],
+   "size": [
+    450,
+    90
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "vae_name",
+     "name": "vae_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "vae_name"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "VAE",
+     "name": "VAE",
+     "type": "VAE",
+     "slot_index": 0,
+     "links": [
+      11,
+      17,
+      24,
+      30,
+      37,
+      43,
+      50,
+      56
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "qwen_image_vae.safetensors"
+   ]
+  },
+  {
+   "id": 8,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    1720,
+    -430
+   ],
+   "size": [
+    450,
+    140
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 5
+    },
+    {
+     "localized_name": "lora_name",
+     "name": "lora_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "lora_name"
+     }
+    },
+    {
+     "localized_name": "strength_model",
+     "name": "strength_model",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "strength_model"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MODEL",
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      6
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "krea2_moody_film_grain.safetensors",
+    0.25
+   ],
+   "title": "颗粒 0.25（和母版一致）"
+  },
+  {
+   "id": 9,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    1720,
+    -260
+   ],
+   "size": [
+    450,
+    140
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 6
+    },
+    {
+     "localized_name": "lora_name",
+     "name": "lora_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "lora_name"
+     }
+    },
+    {
+     "localized_name": "strength_model",
+     "name": "strength_model",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "strength_model"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MODEL",
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      12,
+      25,
+      38,
+      51
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "krea2_realism_gokay.safetensors",
+    0.35
+   ],
+   "title": "写实 LoRA 0.35（新下，默认旁路，Ctrl+B 试）"
+  },
+  {
+   "id": 11,
+   "type": "CLIPLoader",
+   "pos": [
+    1720,
+    90
+   ],
+   "size": [
+    450,
+    110
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip_name",
+     "name": "clip_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "clip_name"
+     }
+    },
+    {
+     "localized_name": "type",
+     "name": "type",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "type"
+     }
+    },
+    {
+     "localized_name": "device",
+     "name": "device",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "device"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CLIP",
+     "name": "CLIP",
+     "type": "CLIP",
+     "slot_index": 0,
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "qwen3vl_4b_fp8_scaled.safetensors",
+    "krea2",
+    "default"
+   ]
+  },
+  {
+   "id": 12,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1720,
+    220
+   ],
+   "size": [
+    620,
+    300
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    },
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 7
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONDITIONING",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      8,
+      13,
+      26,
+      39,
+      52
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "photographic texture, weathered sandstone ashlar with rain streaks and salt bloom, dust settled on every ledge, ribbed bronze mullions, honest material response, micro structure, aerial perspective, fine sensor noise, documentary architectural photography, no painterly smoothing"
+   ],
+   "title": "补细节用的提示词（只写材料/光学）"
+  },
+  {
+   "id": 13,
+   "type": "ConditioningZeroOut",
+   "pos": [
+    1720,
+    540
+   ],
+   "size": [
+    300,
+    70
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "conditioning",
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 8
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONDITIONING",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      14,
+      27,
+      40,
+      53
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ConditioningZeroOut"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 20,
+   "type": "ImageCrop",
+   "pos": [
+    -1060,
+    0
+   ],
+   "size": [
+    300,
+    150
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 9
+    },
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "localized_name": "x",
+     "name": "x",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "x"
+     }
+    },
+    {
+     "localized_name": "y",
+     "name": "y",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "y"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageCrop"
+   },
+   "widgets_values": [
+    2880,
+    1728,
+    0,
+    0
+   ],
+   "title": "④-左上 裁切 0,0"
+  },
+  {
+   "id": 21,
+   "type": "VAEEncode",
+   "pos": [
+    -720,
+    0
+   ],
+   "size": [
+    300,
+    80
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "pixels",
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 10
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      15
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEEncode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 22,
+   "type": "KSampler",
+   "pos": [
+    -380,
+    0
+   ],
+   "size": [
+    340,
+    560
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 12
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "localized_name": "steps",
+     "name": "steps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "steps"
+     }
+    },
+    {
+     "localized_name": "cfg",
+     "name": "cfg",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "cfg"
+     }
+    },
+    {
+     "localized_name": "sampler_name",
+     "name": "sampler_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "sampler_name"
+     }
+    },
+    {
+     "localized_name": "scheduler",
+     "name": "scheduler",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "scheduler"
+     }
+    },
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 13
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 14
+    },
+    {
+     "localized_name": "latent_image",
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 15
+    },
+    {
+     "localized_name": "denoise",
+     "name": "denoise",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "denoise"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      16
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    20261212,
+    "fixed",
+    4,
+    1.0,
+    "euler",
+    "simple",
+    0.18
+   ],
+   "title": "⑤-左上 补纹理 4 步 d0.18"
+  },
+  {
+   "id": 23,
+   "type": "VAEDecode",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    260,
+    80
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "samples",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 16
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 17
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      20
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 24,
+   "type": "ImageCrop",
+   "pos": [
+    -1060,
+    640
+   ],
+   "size": [
+    300,
+    150
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 22
+    },
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "localized_name": "x",
+     "name": "x",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "x"
+     }
+    },
+    {
+     "localized_name": "y",
+     "name": "y",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "y"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      23
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageCrop"
+   },
+   "widgets_values": [
+    2880,
+    1728,
+    2496,
+    0
+   ],
+   "title": "④-右上 裁切 2496,0"
+  },
+  {
+   "id": 25,
+   "type": "VAEEncode",
+   "pos": [
+    -720,
+    640
+   ],
+   "size": [
+    300,
+    80
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "pixels",
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 23
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 24
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      28
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEEncode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 26,
+   "type": "KSampler",
+   "pos": [
+    -380,
+    640
+   ],
+   "size": [
+    340,
+    560
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 25
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "localized_name": "steps",
+     "name": "steps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "steps"
+     }
+    },
+    {
+     "localized_name": "cfg",
+     "name": "cfg",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "cfg"
+     }
+    },
+    {
+     "localized_name": "sampler_name",
+     "name": "sampler_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "sampler_name"
+     }
+    },
+    {
+     "localized_name": "scheduler",
+     "name": "scheduler",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "scheduler"
+     }
+    },
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 26
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 27
+    },
+    {
+     "localized_name": "latent_image",
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 28
+    },
+    {
+     "localized_name": "denoise",
+     "name": "denoise",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "denoise"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      29
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    20261213,
+    "fixed",
+    4,
+    1.0,
+    "euler",
+    "simple",
+    0.18
+   ],
+   "title": "⑤-右上 补纹理 4 步 d0.18"
+  },
+  {
+   "id": 27,
+   "type": "VAEDecode",
+   "pos": [
+    0,
+    640
+   ],
+   "size": [
+    260,
+    80
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "samples",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 29
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 30
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      33
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 28,
+   "type": "ImageCrop",
+   "pos": [
+    -1060,
+    1280
+   ],
+   "size": [
+    300,
+    150
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 35
+    },
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "localized_name": "x",
+     "name": "x",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "x"
+     }
+    },
+    {
+     "localized_name": "y",
+     "name": "y",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "y"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      36
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageCrop"
+   },
+   "widgets_values": [
+    2880,
+    1728,
+    0,
+    1344
+   ],
+   "title": "④-左下 裁切 0,1344"
+  },
+  {
+   "id": 29,
+   "type": "VAEEncode",
+   "pos": [
+    -720,
+    1280
+   ],
+   "size": [
+    300,
+    80
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "pixels",
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 36
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 37
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      41
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEEncode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 30,
+   "type": "KSampler",
+   "pos": [
+    -380,
+    1280
+   ],
+   "size": [
+    340,
+    560
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 38
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "localized_name": "steps",
+     "name": "steps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "steps"
+     }
+    },
+    {
+     "localized_name": "cfg",
+     "name": "cfg",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "cfg"
+     }
+    },
+    {
+     "localized_name": "sampler_name",
+     "name": "sampler_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "sampler_name"
+     }
+    },
+    {
+     "localized_name": "scheduler",
+     "name": "scheduler",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "scheduler"
+     }
+    },
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 39
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 40
+    },
+    {
+     "localized_name": "latent_image",
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 41
+    },
+    {
+     "localized_name": "denoise",
+     "name": "denoise",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "denoise"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      42
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    20261214,
+    "fixed",
+    4,
+    1.0,
+    "euler",
+    "simple",
+    0.18
+   ],
+   "title": "⑤-左下 补纹理 4 步 d0.18"
+  },
+  {
+   "id": 31,
+   "type": "VAEDecode",
+   "pos": [
+    0,
+    1280
+   ],
+   "size": [
+    260,
+    80
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "samples",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 42
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 43
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      46
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 32,
+   "type": "ImageCrop",
+   "pos": [
+    -1060,
+    1920
+   ],
+   "size": [
+    300,
+    150
+   ],
+   "flags": {},
+   "order": 24,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 48
+    },
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "localized_name": "x",
+     "name": "x",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "x"
+     }
+    },
+    {
+     "localized_name": "y",
+     "name": "y",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "y"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      49
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageCrop"
+   },
+   "widgets_values": [
+    2880,
+    1728,
+    2496,
+    1344
+   ],
+   "title": "④-右下 裁切 2496,1344"
+  },
+  {
+   "id": 33,
+   "type": "VAEEncode",
+   "pos": [
+    -720,
+    1920
+   ],
+   "size": [
+    300,
+    80
+   ],
+   "flags": {},
+   "order": 25,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "pixels",
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 49
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 50
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      54
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEEncode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 34,
+   "type": "KSampler",
+   "pos": [
+    -380,
+    1920
+   ],
+   "size": [
+    340,
+    560
+   ],
+   "flags": {},
+   "order": 26,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 51
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "localized_name": "steps",
+     "name": "steps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "steps"
+     }
+    },
+    {
+     "localized_name": "cfg",
+     "name": "cfg",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "cfg"
+     }
+    },
+    {
+     "localized_name": "sampler_name",
+     "name": "sampler_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "sampler_name"
+     }
+    },
+    {
+     "localized_name": "scheduler",
+     "name": "scheduler",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "scheduler"
+     }
+    },
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 52
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 53
+    },
+    {
+     "localized_name": "latent_image",
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 54
+    },
+    {
+     "localized_name": "denoise",
+     "name": "denoise",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "denoise"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      55
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    20261215,
+    "fixed",
+    4,
+    1.0,
+    "euler",
+    "simple",
+    0.18
+   ],
+   "title": "⑤-右下 补纹理 4 步 d0.18"
+  },
+  {
+   "id": 35,
+   "type": "VAEDecode",
+   "pos": [
+    0,
+    1920
+   ],
+   "size": [
+    260,
+    80
+   ],
+   "flags": {},
+   "order": 27,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "samples",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 55
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 56
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      59
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 40,
+   "type": "SolidMask",
+   "pos": [
+    320,
+    0
+   ],
+   "size": [
+    300,
+    150
+   ],
+   "flags": {},
+   "order": 28,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "value"
+     }
+    },
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "slot_index": 0,
+     "links": [
+      18
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SolidMask"
+   },
+   "widgets_values": [
+    1.0,
+    2880,
+    1728
+   ],
+   "title": "⑥-左上 白遮罩"
+  },
+  {
+   "id": 41,
+   "type": "FeatherMask",
+   "pos": [
+    320,
+    170
+   ],
+   "size": [
+    300,
+    170
+   ],
+   "flags": {},
+   "order": 29,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "mask",
+     "name": "mask",
+     "type": "MASK",
+     "link": 18
+    },
+    {
+     "localized_name": "left",
+     "name": "left",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "left"
+     }
+    },
+    {
+     "localized_name": "top",
+     "name": "top",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "top"
+     }
+    },
+    {
+     "localized_name": "right",
+     "name": "right",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "right"
+     }
+    },
+    {
+     "localized_name": "bottom",
+     "name": "bottom",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "bottom"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "slot_index": 0,
+     "links": [
+      21
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FeatherMask"
+   },
+   "widgets_values": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "title": "⑦-左上 羽化 L0 T0 R192 B192"
+  },
+  {
+   "id": 42,
+   "type": "SolidMask",
+   "pos": [
+    320,
+    640
+   ],
+   "size": [
+    300,
+    150
+   ],
+   "flags": {},
+   "order": 30,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "value"
+     }
+    },
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "slot_index": 0,
+     "links": [
+      31
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SolidMask"
+   },
+   "widgets_values": [
+    1.0,
+    2880,
+    1728
+   ],
+   "title": "⑥-右上 白遮罩"
+  },
+  {
+   "id": 43,
+   "type": "FeatherMask",
+   "pos": [
+    320,
+    810
+   ],
+   "size": [
+    300,
+    170
+   ],
+   "flags": {},
+   "order": 31,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "mask",
+     "name": "mask",
+     "type": "MASK",
+     "link": 31
+    },
+    {
+     "localized_name": "left",
+     "name": "left",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "left"
+     }
+    },
+    {
+     "localized_name": "top",
+     "name": "top",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "top"
+     }
+    },
+    {
+     "localized_name": "right",
+     "name": "right",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "right"
+     }
+    },
+    {
+     "localized_name": "bottom",
+     "name": "bottom",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "bottom"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "slot_index": 0,
+     "links": [
+      34
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FeatherMask"
+   },
+   "widgets_values": [
+    192,
+    0,
+    0,
+    192
+   ],
+   "title": "⑦-右上 羽化 L192 T0 R0 B192"
+  },
+  {
+   "id": 44,
+   "type": "SolidMask",
+   "pos": [
+    320,
+    1280
+   ],
+   "size": [
+    300,
+    150
+   ],
+   "flags": {},
+   "order": 32,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "value"
+     }
+    },
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "slot_index": 0,
+     "links": [
+      44
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SolidMask"
+   },
+   "widgets_values": [
+    1.0,
+    2880,
+    1728
+   ],
+   "title": "⑥-左下 白遮罩"
+  },
+  {
+   "id": 45,
+   "type": "FeatherMask",
+   "pos": [
+    320,
+    1450
+   ],
+   "size": [
+    300,
+    170
+   ],
+   "flags": {},
+   "order": 33,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "mask",
+     "name": "mask",
+     "type": "MASK",
+     "link": 44
+    },
+    {
+     "localized_name": "left",
+     "name": "left",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "left"
+     }
+    },
+    {
+     "localized_name": "top",
+     "name": "top",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "top"
+     }
+    },
+    {
+     "localized_name": "right",
+     "name": "right",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "right"
+     }
+    },
+    {
+     "localized_name": "bottom",
+     "name": "bottom",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "bottom"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "slot_index": 0,
+     "links": [
+      47
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FeatherMask"
+   },
+   "widgets_values": [
+    0,
+    192,
+    192,
+    0
+   ],
+   "title": "⑦-左下 羽化 L0 T192 R192 B0"
+  },
+  {
+   "id": 46,
+   "type": "SolidMask",
+   "pos": [
+    320,
+    1920
+   ],
+   "size": [
+    300,
+    150
+   ],
+   "flags": {},
+   "order": 34,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "value"
+     }
+    },
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "slot_index": 0,
+     "links": [
+      57
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SolidMask"
+   },
+   "widgets_values": [
+    1.0,
+    2880,
+    1728
+   ],
+   "title": "⑥-右下 白遮罩"
+  },
+  {
+   "id": 47,
+   "type": "FeatherMask",
+   "pos": [
+    320,
+    2090
+   ],
+   "size": [
+    300,
+    170
+   ],
+   "flags": {},
+   "order": 35,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "mask",
+     "name": "mask",
+     "type": "MASK",
+     "link": 57
+    },
+    {
+     "localized_name": "left",
+     "name": "left",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "left"
+     }
+    },
+    {
+     "localized_name": "top",
+     "name": "top",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "top"
+     }
+    },
+    {
+     "localized_name": "right",
+     "name": "right",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "right"
+     }
+    },
+    {
+     "localized_name": "bottom",
+     "name": "bottom",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "bottom"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "slot_index": 0,
+     "links": [
+      60
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FeatherMask"
+   },
+   "widgets_values": [
+    192,
+    192,
+    0,
+    0
+   ],
+   "title": "⑦-右下 羽化 L192 T192 R0 B0"
+  },
+  {
+   "id": 60,
+   "type": "ImageCompositeMasked",
+   "pos": [
+    680,
+    0
+   ],
+   "size": [
+    320,
+    180
+   ],
+   "flags": {},
+   "order": 36,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "destination",
+     "name": "destination",
+     "type": "IMAGE",
+     "link": 19
+    },
+    {
+     "localized_name": "source",
+     "name": "source",
+     "type": "IMAGE",
+     "link": 20
+    },
+    {
+     "localized_name": "x",
+     "name": "x",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "x"
+     }
+    },
+    {
+     "localized_name": "y",
+     "name": "y",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "y"
+     }
+    },
+    {
+     "localized_name": "resize_source",
+     "name": "resize_source",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "resize_source"
+     }
+    },
+    {
+     "localized_name": "mask",
+     "name": "mask",
+     "type": "MASK",
+     "link": 21
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      32
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageCompositeMasked"
+   },
+   "widgets_values": [
+    0,
+    0,
+    false
+   ],
+   "title": "⑧-左上 贴回 0,0"
+  },
+  {
+   "id": 61,
+   "type": "ImageCompositeMasked",
+   "pos": [
+    680,
+    640
+   ],
+   "size": [
+    320,
+    180
+   ],
+   "flags": {},
+   "order": 37,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "destination",
+     "name": "destination",
+     "type": "IMAGE",
+     "link": 32
+    },
+    {
+     "localized_name": "source",
+     "name": "source",
+     "type": "IMAGE",
+     "link": 33
+    },
+    {
+     "localized_name": "x",
+     "name": "x",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "x"
+     }
+    },
+    {
+     "localized_name": "y",
+     "name": "y",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "y"
+     }
+    },
+    {
+     "localized_name": "resize_source",
+     "name": "resize_source",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "resize_source"
+     }
+    },
+    {
+     "localized_name": "mask",
+     "name": "mask",
+     "type": "MASK",
+     "link": 34
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      45
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageCompositeMasked"
+   },
+   "widgets_values": [
+    2496,
+    0,
+    false
+   ],
+   "title": "⑧-右上 贴回 2496,0"
+  },
+  {
+   "id": 62,
+   "type": "ImageCompositeMasked",
+   "pos": [
+    680,
+    1280
+   ],
+   "size": [
+    320,
+    180
+   ],
+   "flags": {},
+   "order": 38,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "destination",
+     "name": "destination",
+     "type": "IMAGE",
+     "link": 45
+    },
+    {
+     "localized_name": "source",
+     "name": "source",
+     "type": "IMAGE",
+     "link": 46
+    },
+    {
+     "localized_name": "x",
+     "name": "x",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "x"
+     }
+    },
+    {
+     "localized_name": "y",
+     "name": "y",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "y"
+     }
+    },
+    {
+     "localized_name": "resize_source",
+     "name": "resize_source",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "resize_source"
+     }
+    },
+    {
+     "localized_name": "mask",
+     "name": "mask",
+     "type": "MASK",
+     "link": 47
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      58
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageCompositeMasked"
+   },
+   "widgets_values": [
+    0,
+    1344,
+    false
+   ],
+   "title": "⑧-左下 贴回 0,1344"
+  },
+  {
+   "id": 63,
+   "type": "ImageCompositeMasked",
+   "pos": [
+    680,
+    1920
+   ],
+   "size": [
+    320,
+    180
+   ],
+   "flags": {},
+   "order": 39,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "destination",
+     "name": "destination",
+     "type": "IMAGE",
+     "link": 58
+    },
+    {
+     "localized_name": "source",
+     "name": "source",
+     "type": "IMAGE",
+     "link": 59
+    },
+    {
+     "localized_name": "x",
+     "name": "x",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "x"
+     }
+    },
+    {
+     "localized_name": "y",
+     "name": "y",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "y"
+     }
+    },
+    {
+     "localized_name": "resize_source",
+     "name": "resize_source",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "resize_source"
+     }
+    },
+    {
+     "localized_name": "mask",
+     "name": "mask",
+     "type": "MASK",
+     "link": 60
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      61
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageCompositeMasked"
+   },
+   "widgets_values": [
+    2496,
+    1344,
+    false
+   ],
+   "title": "⑧-右下 贴回 2496,1344"
+  },
+  {
+   "id": 70,
+   "type": "ImageSharpen",
+   "pos": [
+    1060,
+    0
+   ],
+   "size": [
+    320,
+    140
+   ],
+   "flags": {},
+   "order": 40,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 61
+    },
+    {
+     "localized_name": "sharpen_radius",
+     "name": "sharpen_radius",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "sharpen_radius"
+     }
+    },
+    {
+     "localized_name": "sigma",
+     "name": "sigma",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "sigma"
+     }
+    },
+    {
+     "localized_name": "alpha",
+     "name": "alpha",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "alpha"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      62
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageSharpen"
+   },
+   "widgets_values": [
+    1,
+    1.0,
+    0.12
+   ],
+   "title": "⑨ 轻锐化 0.12"
+  },
+  {
+   "id": 80,
+   "type": "RealisticLens",
+   "pos": [
+    1060,
+    170
+   ],
+   "size": [
+    400,
+    180
+   ],
+   "flags": {},
+   "order": 41,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 62
+    },
+    {
+     "localized_name": "vignette",
+     "name": "vignette",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "vignette"
+     }
+    },
+    {
+     "localized_name": "aberration",
+     "name": "aberration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "aberration"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      63
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RealisticLens"
+   },
+   "widgets_values": [
+    0.1,
+    1.0
+   ],
+   "title": "⑩ 镜头：暗角 0.10 / 色散 1.0（大图别过 1.5）"
+  },
+  {
+   "id": 81,
+   "type": "RealisticHalation",
+   "pos": [
+    1060,
+    380
+   ],
+   "size": [
+    400,
+    220
+   ],
+   "flags": {},
+   "order": 42,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 63
+    },
+    {
+     "localized_name": "strength",
+     "name": "strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "strength"
+     }
+    },
+    {
+     "localized_name": "threshold",
+     "name": "threshold",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "threshold"
+     }
+    },
+    {
+     "localized_name": "radius",
+     "name": "radius",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "radius"
+     }
+    },
+    {
+     "localized_name": "warmth",
+     "name": "warmth",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "warmth"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      64
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RealisticHalation"
+   },
+   "widgets_values": [
+    0.06,
+    0.84,
+    5.0,
+    0.6
+   ],
+   "title": "⑪ 光晕 0.06（大图要更轻）"
+  },
+  {
+   "id": 82,
+   "type": "RealisticFilmGrain",
+   "pos": [
+    1060,
+    630
+   ],
+   "size": [
+    400,
+    260
+   ],
+   "flags": {},
+   "order": 43,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 64
+    },
+    {
+     "localized_name": "strength",
+     "name": "strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "strength"
+     }
+    },
+    {
+     "localized_name": "size",
+     "name": "size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "size"
+     }
+    },
+    {
+     "localized_name": "color",
+     "name": "color",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "color"
+     }
+    },
+    {
+     "localized_name": "shadows",
+     "name": "shadows",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shadows"
+     }
+    },
+    {
+     "localized_name": "highlights",
+     "name": "highlights",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "highlights"
+     }
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      65,
+      66
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RealisticFilmGrain"
+   },
+   "widgets_values": [
+    0.26,
+    1.5,
+    0.18,
+    0.35,
+    0.2,
+    7
+   ],
+   "title": "⑫ 胶片颗粒 0.26（必须在最上层）"
+  },
+  {
+   "id": 71,
+   "type": "SaveImage",
+   "pos": [
+    1060,
+    930
+   ],
+   "size": [
+    460,
+    520
+   ],
+   "flags": {},
+   "order": 44,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 65
+    },
+    {
+     "localized_name": "filename_prefix",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "filename_prefix"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "巨构_大图"
+   ],
+   "title": "保存 · 大图"
+  },
+  {
+   "id": 72,
+   "type": "PreviewImage",
+   "pos": [
+    1560,
+    0
+   ],
+   "size": [
+    420,
+    380
+   ],
+   "flags": {},
+   "order": 45,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 66
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PreviewImage"
+   },
+   "widgets_values": [],
+   "title": "预览"
+  },
+  {
+   "id": 73,
+   "type": "MarkdownNote",
+   "pos": [
+    2280,
+    0
+   ],
+   "size": [
+    660,
+    1200
+   ],
+   "flags": {},
+   "order": 46,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "## 分块放大 · 用之前先看这 4 行\n\n1. **输入**：`LoadImage` 里拖你要放大的图（v11 出的 2688×1536，或任何旧图）。\n2. **放大**：`4x_NMKD-Superscale` → 10752×6144 → `ImageScaleBy 0.5` → **5376×3072**。\n   （Superscale 比 RealESRGAN 少\"抹平\"，砖石接缝会留着。）\n3. **分块补细节**：2×2 共 4 块，每块 2880×1728，**重叠 384 / 羽化 192**，\n   `denoise 0.18` + 4 步 —— 只在原图基础上加纹理，不改构图。\n   想更快：4 个 KSampler 的 denoise 一起降到 0.14、steps 降到 3。\n4. **合成**：`SolidMask` + `FeatherMask` + `ImageCompositeMasked` 依次叠 左上→右上→左下→右下。\n   羽化只羽化\"内侧\"，贴画布外沿的一边保持 1.0，所以不会出现暗边。\n\n### 为什么这次不会再马赛克\n《实战手册》§3.5 说\"分块＝马赛克\"，根因是**每块独立高 denoise 采样**各自偏离，\n外加 0.4x 时代的合并器只做硬拼。本机 0.47 的 `ImageMergeTileList` 已经是 sin 窗加权，\n但为了不碰动态类型 socket，这里改用显式羽化合成 —— 效果等价、接线透明。\n\n### 换尺寸\n- 4032×2304：`ImageScaleBy` 改 0.375；4 块改为 2160×1296，坐标 (0,0)/(1872,0)/(0,1008)/(1872,1008)，重叠 288/羽化 144。\n- 6144×3456：`ImageScaleBy` 改 0.5714；4 块 3120×1872，坐标 (0,0)/(3024,0)/(0,1584)/(3024,1584)，重叠 96？—— 不要这样，直接用 3×2 网格更稳。\n"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   3,
+   1,
+   "IMAGE"
+  ],
+  [
+   2,
+   2,
+   0,
+   3,
+   0,
+   "UPSCALE_MODEL"
+  ],
+  [
+   3,
+   3,
+   0,
+   4,
+   0,
+   "IMAGE"
+  ],
+  [
+   4,
+   4,
+   0,
+   5,
+   0,
+   "IMAGE"
+  ],
+  [
+   5,
+   6,
+   0,
+   8,
+   0,
+   "MODEL"
+  ],
+  [
+   6,
+   8,
+   0,
+   9,
+   0,
+   "MODEL"
+  ],
+  [
+   7,
+   11,
+   0,
+   12,
+   1,
+   "CLIP"
+  ],
+  [
+   8,
+   12,
+   0,
+   13,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   9,
+   4,
+   0,
+   20,
+   0,
+   "IMAGE"
+  ],
+  [
+   10,
+   20,
+   0,
+   21,
+   0,
+   "IMAGE"
+  ],
+  [
+   11,
+   7,
+   0,
+   21,
+   1,
+   "VAE"
+  ],
+  [
+   12,
+   9,
+   0,
+   22,
+   0,
+   "MODEL"
+  ],
+  [
+   13,
+   12,
+   0,
+   22,
+   6,
+   "CONDITIONING"
+  ],
+  [
+   14,
+   13,
+   0,
+   22,
+   7,
+   "CONDITIONING"
+  ],
+  [
+   15,
+   21,
+   0,
+   22,
+   8,
+   "LATENT"
+  ],
+  [
+   16,
+   22,
+   0,
+   23,
+   0,
+   "LATENT"
+  ],
+  [
+   17,
+   7,
+   0,
+   23,
+   1,
+   "VAE"
+  ],
+  [
+   18,
+   40,
+   0,
+   41,
+   0,
+   "MASK"
+  ],
+  [
+   19,
+   4,
+   0,
+   60,
+   0,
+   "IMAGE"
+  ],
+  [
+   20,
+   23,
+   0,
+   60,
+   1,
+   "IMAGE"
+  ],
+  [
+   21,
+   41,
+   0,
+   60,
+   5,
+   "MASK"
+  ],
+  [
+   22,
+   4,
+   0,
+   24,
+   0,
+   "IMAGE"
+  ],
+  [
+   23,
+   24,
+   0,
+   25,
+   0,
+   "IMAGE"
+  ],
+  [
+   24,
+   7,
+   0,
+   25,
+   1,
+   "VAE"
+  ],
+  [
+   25,
+   9,
+   0,
+   26,
+   0,
+   "MODEL"
+  ],
+  [
+   26,
+   12,
+   0,
+   26,
+   6,
+   "CONDITIONING"
+  ],
+  [
+   27,
+   13,
+   0,
+   26,
+   7,
+   "CONDITIONING"
+  ],
+  [
+   28,
+   25,
+   0,
+   26,
+   8,
+   "LATENT"
+  ],
+  [
+   29,
+   26,
+   0,
+   27,
+   0,
+   "LATENT"
+  ],
+  [
+   30,
+   7,
+   0,
+   27,
+   1,
+   "VAE"
+  ],
+  [
+   31,
+   42,
+   0,
+   43,
+   0,
+   "MASK"
+  ],
+  [
+   32,
+   60,
+   0,
+   61,
+   0,
+   "IMAGE"
+  ],
+  [
+   33,
+   27,
+   0,
+   61,
+   1,
+   "IMAGE"
+  ],
+  [
+   34,
+   43,
+   0,
+   61,
+   5,
+   "MASK"
+  ],
+  [
+   35,
+   4,
+   0,
+   28,
+   0,
+   "IMAGE"
+  ],
+  [
+   36,
+   28,
+   0,
+   29,
+   0,
+   "IMAGE"
+  ],
+  [
+   37,
+   7,
+   0,
+   29,
+   1,
+   "VAE"
+  ],
+  [
+   38,
+   9,
+   0,
+   30,
+   0,
+   "MODEL"
+  ],
+  [
+   39,
+   12,
+   0,
+   30,
+   6,
+   "CONDITIONING"
+  ],
+  [
+   40,
+   13,
+   0,
+   30,
+   7,
+   "CONDITIONING"
+  ],
+  [
+   41,
+   29,
+   0,
+   30,
+   8,
+   "LATENT"
+  ],
+  [
+   42,
+   30,
+   0,
+   31,
+   0,
+   "LATENT"
+  ],
+  [
+   43,
+   7,
+   0,
+   31,
+   1,
+   "VAE"
+  ],
+  [
+   44,
+   44,
+   0,
+   45,
+   0,
+   "MASK"
+  ],
+  [
+   45,
+   61,
+   0,
+   62,
+   0,
+   "IMAGE"
+  ],
+  [
+   46,
+   31,
+   0,
+   62,
+   1,
+   "IMAGE"
+  ],
+  [
+   47,
+   45,
+   0,
+   62,
+   5,
+   "MASK"
+  ],
+  [
+   48,
+   4,
+   0,
+   32,
+   0,
+   "IMAGE"
+  ],
+  [
+   49,
+   32,
+   0,
+   33,
+   0,
+   "IMAGE"
+  ],
+  [
+   50,
+   7,
+   0,
+   33,
+   1,
+   "VAE"
+  ],
+  [
+   51,
+   9,
+   0,
+   34,
+   0,
+   "MODEL"
+  ],
+  [
+   52,
+   12,
+   0,
+   34,
+   6,
+   "CONDITIONING"
+  ],
+  [
+   53,
+   13,
+   0,
+   34,
+   7,
+   "CONDITIONING"
+  ],
+  [
+   54,
+   33,
+   0,
+   34,
+   8,
+   "LATENT"
+  ],
+  [
+   55,
+   34,
+   0,
+   35,
+   0,
+   "LATENT"
+  ],
+  [
+   56,
+   7,
+   0,
+   35,
+   1,
+   "VAE"
+  ],
+  [
+   57,
+   46,
+   0,
+   47,
+   0,
+   "MASK"
+  ],
+  [
+   58,
+   62,
+   0,
+   63,
+   0,
+   "IMAGE"
+  ],
+  [
+   59,
+   35,
+   0,
+   63,
+   1,
+   "IMAGE"
+  ],
+  [
+   60,
+   47,
+   0,
+   63,
+   5,
+   "MASK"
+  ],
+  [
+   61,
+   63,
+   0,
+   70,
+   0,
+   "IMAGE"
+  ],
+  [
+   62,
+   70,
+   0,
+   80,
+   0,
+   "IMAGE"
+  ],
+  [
+   63,
+   80,
+   0,
+   81,
+   0,
+   "IMAGE"
+  ],
+  [
+   64,
+   81,
+   0,
+   82,
+   0,
+   "IMAGE"
+  ],
+  [
+   65,
+   82,
+   0,
+   71,
+   0,
+   "IMAGE"
+  ],
+  [
+   66,
+   82,
+   0,
+   72,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "① 输入 + 4× 放大（Superscale）",
+   "bounding": [
+    -1600,
+    -320,
+    900,
+    1100
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "② 模型 / 提示词（补纹理用）",
+   "bounding": [
+    1680,
+    -760,
+    700,
+    1400
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "③ 分块：裁切 → 编码 → 采样(0.18) → 解码",
+   "bounding": [
+    -1100,
+    -60,
+    1420,
+    2620
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "④ 羽化遮罩（只羽化内侧）",
+   "bounding": [
+    280,
+    -60,
+    380,
+    2620
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "⑤ 合成 / 锐化 / 输出",
+   "bounding": [
+    640,
+    -60,
+    900,
+    1200
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 6,
+   "title": "⑥ 说明",
+   "bounding": [
+    2240,
+    -60,
+    740,
+    1300
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.7,
+   "offset": [
+    640,
+    380
+   ]
+  }
+ },
+ "version": 0.4
+}

@@ -1,0 +1,4 @@
+*.tmp
+*.part*
+output/
+__pycache__/

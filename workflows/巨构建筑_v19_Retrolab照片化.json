@@ -1,0 +1,2060 @@
+{
+ "id": "巨构建筑_v19_Retrolab照片化",
+ "revision": 0,
+ "last_node_id": 29,
+ "last_link_id": 32,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "UNETLoader",
+   "pos": [
+    -1560,
+    -300
+   ],
+   "size": [
+    450,
+    130
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "unet_name",
+     "name": "unet_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "unet_name"
+     }
+    },
+    {
+     "localized_name": "weight_dtype",
+     "name": "weight_dtype",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "weight_dtype"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MODEL",
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "krea2_turbo_fp8_scaled.safetensors",
+    "default"
+   ],
+   "title": "Krea2 Turbo fp8（官方推荐）"
+  },
+  {
+   "id": 2,
+   "type": "CLIPLoader",
+   "pos": [
+    -1560,
+    -150
+   ],
+   "size": [
+    450,
+    110
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip_name",
+     "name": "clip_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "clip_name"
+     }
+    },
+    {
+     "localized_name": "type",
+     "name": "type",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "type"
+     }
+    },
+    {
+     "localized_name": "device",
+     "name": "device",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "device"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CLIP",
+     "name": "CLIP",
+     "type": "CLIP",
+     "slot_index": 0,
+     "links": [
+      4,
+      5
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "qwen3vl_4b_fp8_scaled.safetensors",
+    "krea2",
+    "default"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "VAELoader",
+   "pos": [
+    -1560,
+    -10
+   ],
+   "size": [
+    450,
+    90
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "vae_name",
+     "name": "vae_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "vae_name"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "VAE",
+     "name": "VAE",
+     "type": "VAE",
+     "slot_index": 0,
+     "links": [
+      19
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "qwen_image_vae.safetensors"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    -1560,
+    110
+   ],
+   "size": [
+    700,
+    420
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "value"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "STRING",
+     "name": "STRING",
+     "type": "STRING",
+     "slot_index": 0,
+     "links": [
+      6
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "widgets_values": [
+    "documentary architectural photograph of a colossal terraced megastructure city carved into a sandstone escarpment at first light, stacked arcades and flying aqueducts climbing thousands of vertical metres, splintered crystal glass towers erupting out of the cliff face, tram viaducts and ferry landings threaded through the levels, five receding ridges half swallowed by layered morning haze, tiny human silhouettes and cargo barges far below reading as dust, cold blue shadow pooling in the chasms with warm gold raking the upper tiers, shot on a 24mm tilt-shift lens from a high plateau overlook at eye level, wide establishing composition, weathered sandstone ashlar with rain streaks and salt bloom, honest material response"
+   ],
+   "title": "① 主提示词（caption 式：媒介+主体 → 逗号串属性 → 镜头收尾）"
+  },
+  {
+   "id": 5,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    -1560,
+    560
+   ],
+   "size": [
+    700,
+    160
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "value"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "STRING",
+     "name": "STRING",
+     "type": "STRING",
+     "slot_index": 0,
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "title": "② 补充一句（可空；想试中文就把①清空、中文粘这里）"
+  },
+  {
+   "id": 6,
+   "type": "StringConcatenate",
+   "pos": [
+    -820,
+    110
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "string_a",
+     "name": "string_a",
+     "type": "STRING",
+     "link": 6,
+     "widget": {
+      "name": "string_a"
+     }
+    },
+    {
+     "localized_name": "string_b",
+     "name": "string_b",
+     "type": "STRING",
+     "link": 7,
+     "widget": {
+      "name": "string_b"
+     }
+    },
+    {
+     "localized_name": "delimiter",
+     "name": "delimiter",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "delimiter"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "STRING",
+     "name": "STRING",
+     "type": "STRING",
+     "slot_index": 0,
+     "links": [
+      8
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "StringConcatenate"
+   },
+   "widgets_values": [
+    "",
+    "",
+    " "
+   ],
+   "title": "拼接（空格分隔，保持句子连贯）"
+  },
+  {
+   "id": 7,
+   "type": "CLIPTextEncode",
+   "pos": [
+    -460,
+    110
+   ],
+   "size": [
+    620,
+    380
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "link": 8,
+     "widget": {
+      "name": "text"
+     }
+    },
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONDITIONING",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      9,
+      10,
+      16
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "title": "③ 正向 conditioning"
+  },
+  {
+   "id": 8,
+   "type": "ConditioningZeroOut",
+   "pos": [
+    -460,
+    520
+   ],
+   "size": [
+    300,
+    70
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "conditioning",
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 9
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONDITIONING",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      11,
+      17
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ConditioningZeroOut"
+   },
+   "widgets_values": [],
+   "title": "负向置零（cfg=1 时 CFG 关闭）"
+  },
+  {
+   "id": 9,
+   "type": "EmptyLatentImage",
+   "pos": [
+    -820,
+    300
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "localized_name": "batch_size",
+     "name": "batch_size",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "batch_size"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      12
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "EmptyLatentImage"
+   },
+   "widgets_values": [
+    2048,
+    1152,
+    1
+   ],
+   "title": "④ 2048×1152（官方 2K 档，别再往上）"
+  },
+  {
+   "id": 10,
+   "type": "KSampler",
+   "pos": [
+    200,
+    110
+   ],
+   "size": [
+    340,
+    560
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 3
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "localized_name": "steps",
+     "name": "steps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "steps"
+     }
+    },
+    {
+     "localized_name": "cfg",
+     "name": "cfg",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "cfg"
+     }
+    },
+    {
+     "localized_name": "sampler_name",
+     "name": "sampler_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "sampler_name"
+     }
+    },
+    {
+     "localized_name": "scheduler",
+     "name": "scheduler",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "scheduler"
+     }
+    },
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 10
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 11
+    },
+    {
+     "localized_name": "latent_image",
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 12
+    },
+    {
+     "localized_name": "denoise",
+     "name": "denoise",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "denoise"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      13
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    20261212,
+    "randomize",
+    8,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ],
+   "title": "⑤ 官方配方：8 步 / cfg 1.0 / euler / simple"
+  },
+  {
+   "id": 11,
+   "type": "LatentUpscale",
+   "pos": [
+    200,
+    700
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "samples",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 13
+    },
+    {
+     "localized_name": "upscale_method",
+     "name": "upscale_method",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "upscale_method"
+     }
+    },
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "localized_name": "crop",
+     "name": "crop",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "crop"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      14
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LatentUpscale"
+   },
+   "widgets_values": [
+    "bilinear",
+    3072,
+    1728,
+    "disabled"
+   ],
+   "title": "高清修补（默认旁路；官方没这一步）"
+  },
+  {
+   "id": 12,
+   "type": "KSampler",
+   "pos": [
+    560,
+    110
+   ],
+   "size": [
+    340,
+    560
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 15
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "localized_name": "steps",
+     "name": "steps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "steps"
+     }
+    },
+    {
+     "localized_name": "cfg",
+     "name": "cfg",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "cfg"
+     }
+    },
+    {
+     "localized_name": "sampler_name",
+     "name": "sampler_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "sampler_name"
+     }
+    },
+    {
+     "localized_name": "scheduler",
+     "name": "scheduler",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "scheduler"
+     }
+    },
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 16
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 17
+    },
+    {
+     "localized_name": "latent_image",
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 14
+    },
+    {
+     "localized_name": "denoise",
+     "name": "denoise",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "denoise"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      18
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    20261212,
+    "randomize",
+    5,
+    1.0,
+    "euler",
+    "simple",
+    0.35
+   ],
+   "title": "修补 5 步 d0.35（和上一节点一起开关）"
+  },
+  {
+   "id": 13,
+   "type": "VAEDecode",
+   "pos": [
+    960,
+    110
+   ],
+   "size": [
+    260,
+    80
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "samples",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 18
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      21
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 14,
+   "type": "UpscaleModelLoader",
+   "pos": [
+    960,
+    230
+   ],
+   "size": [
+    420,
+    90
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model_name",
+     "name": "model_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "model_name"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "UPSCALE_MODEL",
+     "name": "UPSCALE_MODEL",
+     "type": "UPSCALE_MODEL",
+     "slot_index": 0,
+     "links": [
+      20
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UpscaleModelLoader"
+   },
+   "widgets_values": [
+    "4x_NMKD-Superscale-SP_178000_G.pth"
+   ]
+  },
+  {
+   "id": 15,
+   "type": "ImageUpscaleWithModel",
+   "pos": [
+    960,
+    360
+   ],
+   "size": [
+    300,
+    80
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "upscale_model",
+     "name": "upscale_model",
+     "type": "UPSCALE_MODEL",
+     "link": 20
+    },
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 21
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      22
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageUpscaleWithModel"
+   },
+   "widgets_values": [],
+   "title": "4× 超分（默认旁路）"
+  },
+  {
+   "id": 16,
+   "type": "ImageScaleBy",
+   "pos": [
+    960,
+    480
+   ],
+   "size": [
+    300,
+    100
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 22
+    },
+    {
+     "localized_name": "upscale_method",
+     "name": "upscale_method",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "upscale_method"
+     }
+    },
+    {
+     "localized_name": "scale_by",
+     "name": "scale_by",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "scale_by"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      23
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageScaleBy"
+   },
+   "widgets_values": [
+    "lanczos",
+    0.5
+   ],
+   "title": "缩 0.5（和 4× 一起开关）"
+  },
+  {
+   "id": 17,
+   "type": "ImageSharpen",
+   "pos": [
+    960,
+    620
+   ],
+   "size": [
+    320,
+    140
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 23
+    },
+    {
+     "localized_name": "sharpen_radius",
+     "name": "sharpen_radius",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "sharpen_radius"
+     }
+    },
+    {
+     "localized_name": "sigma",
+     "name": "sigma",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "sigma"
+     }
+    },
+    {
+     "localized_name": "alpha",
+     "name": "alpha",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "alpha"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      24,
+      30
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageSharpen"
+   },
+   "widgets_values": [
+    1,
+    0.8,
+    0.06
+   ],
+   "title": "⑥ 轻锐化 0.06（Retrolab 之前）"
+  },
+  {
+   "id": 18,
+   "type": "RealisticLens",
+   "pos": [
+    960,
+    790
+   ],
+   "size": [
+    400,
+    180
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 24
+    },
+    {
+     "localized_name": "vignette",
+     "name": "vignette",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "vignette"
+     }
+    },
+    {
+     "localized_name": "aberration",
+     "name": "aberration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "aberration"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      25
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RealisticLens"
+   },
+   "widgets_values": [
+    0.1,
+    1.0
+   ],
+   "title": "镜头（旁路：Retrolab 负责）"
+  },
+  {
+   "id": 19,
+   "type": "RealisticHalation",
+   "pos": [
+    960,
+    1000
+   ],
+   "size": [
+    400,
+    220
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 25
+    },
+    {
+     "localized_name": "strength",
+     "name": "strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "strength"
+     }
+    },
+    {
+     "localized_name": "threshold",
+     "name": "threshold",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "threshold"
+     }
+    },
+    {
+     "localized_name": "radius",
+     "name": "radius",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "radius"
+     }
+    },
+    {
+     "localized_name": "warmth",
+     "name": "warmth",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "warmth"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      26
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RealisticHalation"
+   },
+   "widgets_values": [
+    0.06,
+    0.85,
+    4.0,
+    0.55
+   ],
+   "title": "光晕（旁路：Retrolab 负责）"
+  },
+  {
+   "id": 20,
+   "type": "RealisticFilmGrain",
+   "pos": [
+    960,
+    1250
+   ],
+   "size": [
+    400,
+    260
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 26
+    },
+    {
+     "localized_name": "strength",
+     "name": "strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "strength"
+     }
+    },
+    {
+     "localized_name": "size",
+     "name": "size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "size"
+     }
+    },
+    {
+     "localized_name": "color",
+     "name": "color",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "color"
+     }
+    },
+    {
+     "localized_name": "shadows",
+     "name": "shadows",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shadows"
+     }
+    },
+    {
+     "localized_name": "highlights",
+     "name": "highlights",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "highlights"
+     }
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RealisticFilmGrain"
+   },
+   "widgets_values": [
+    0.22,
+    1.5,
+    0.18,
+    0.35,
+    0.2,
+    7
+   ],
+   "title": "颗粒（旁路：Retrolab 负责）"
+  },
+  {
+   "id": 21,
+   "type": "SaveImage",
+   "pos": [
+    960,
+    1550
+   ],
+   "size": [
+    460,
+    520
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 31
+    },
+    {
+     "localized_name": "filename_prefix",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "filename_prefix"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "巨构_v19"
+   ],
+   "title": "保存"
+  },
+  {
+   "id": 22,
+   "type": "PreviewImage",
+   "pos": [
+    1480,
+    110
+   ],
+   "size": [
+    420,
+    380
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 32
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PreviewImage"
+   },
+   "widgets_values": [],
+   "title": "预览"
+  },
+  {
+   "id": 23,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    -1560,
+    -450
+   ],
+   "size": [
+    450,
+    140
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 1
+    },
+    {
+     "localized_name": "lora_name",
+     "name": "lora_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "lora_name"
+     }
+    },
+    {
+     "localized_name": "strength_model",
+     "name": "strength_model",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "strength_model"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MODEL",
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "krea2_moody_film_grain.safetensors",
+    0.15
+   ],
+   "title": "风格 LoRA 槽（官方 style LoRA 放这里，触发词见官网页）"
+  },
+  {
+   "id": 24,
+   "type": "Krea2NormalizedAttentionGuidance",
+   "pos": [
+    200,
+    -300
+   ],
+   "size": [
+    420,
+    300
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 2
+    },
+    {
+     "localized_name": "nag_negative",
+     "name": "nag_negative",
+     "type": "CONDITIONING",
+     "link": 29
+    },
+    {
+     "localized_name": "phi",
+     "name": "phi",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "phi"
+     }
+    },
+    {
+     "localized_name": "tau",
+     "name": "tau",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "tau"
+     }
+    },
+    {
+     "localized_name": "alpha",
+     "name": "alpha",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "alpha"
+     }
+    },
+    {
+     "localized_name": "sigma_start",
+     "name": "sigma_start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "sigma_start"
+     }
+    },
+    {
+     "localized_name": "sigma_end",
+     "name": "sigma_end",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "sigma_end"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      3,
+      15
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Krea2NormalizedAttentionGuidance"
+   },
+   "widgets_values": [
+    4.0,
+    2.5,
+    0.3,
+    1000.0,
+    0.0
+   ],
+   "title": "NAG 去 CG 感（默认旁路：先看 2K 原生）"
+  },
+  {
+   "id": 25,
+   "type": "CLIPTextEncode",
+   "pos": [
+    -1560,
+    760
+   ],
+   "size": [
+    620,
+    220
+   ],
+   "flags": {},
+   "order": 24,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    },
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONDITIONING",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      29
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "cgi render, video game screenshot, 3d render, concept art, plastic surfaces, toy model, miniature diorama, painterly brush strokes, oversaturated, watermark"
+   ],
+   "title": "NAG 负面（开 NAG 才用）"
+  },
+  {
+   "id": 26,
+   "type": "MarkdownNote",
+   "pos": [
+    -1560,
+    1050
+   ],
+   "size": [
+    700,
+    1000
+   ],
+   "flags": {},
+   "order": 25,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "## v16 · 官方配方对齐（照 krea-ai/krea-2 的 README 重做）\n\n| 项 | 官方（Turbo） | 我前四版 | v16 |\n|---|---|---|---|\n| 步数 | **8** | 12（①段）| **8** |\n| cfg | **0.0 = 关闭** | 1.0（等价，但别抬）| **1.0** |\n| timestep shift μ | **1.15** | 模型自带，未动 | 未动 |\n| 分辨率 | **1k ~ 2k 每边** | 1344×768 起步 + 4 段放大 | **2048×1152 一次出** |\n| 提示词 | **自然语言长句** | 逗号关键词堆叠 | **散文段落** |\n| 采样器 | euler / simple | 同 | 同 |\n\n### 为什么这是\"真实感\"的关键\nTurbo 在 2K 上**原生**就有细节。之前我在 1MP 出图、再用 4 段低 denoise 采样 + 4× 超分\n把尺寸\"编\"到 2688——多出来的每个像素都是模型猜的，所以放大后必然发虚、发油。\n**一次 2K 原生 > 任何放大链。**\n\n### 开关（全部默认旁路，一次只开一个）\n- `补充一句（可选）`：和主提示词拼接，用来加\"换个时段/加雾/加雪\"这种小改动。\n- `风格 LoRA`：官方 style LoRA 槽（`krea2_darkbrush` 等，触发词在官网页）。\n- `NAG 去 CG 感`：alpha 0.30。**默认关**——它和 2K 原生出图叠加容易把细节压平，先看原生效果。\n- `高清修补`：LatentUpscale ×1.5 + 5 步 d0.35。要 3072 宽再开（官方没这一步）。\n- `4× 超分 + 0.5`：要 4096 再开，且两个一起开关。\n\n### 官方提示词规则（docs/prompting.md 原文要点）\n1. **自然语言**，不是关键词表。\n2. **长而详细**效果最好；短句也能出好图，但细节靠长句。\n3. 要画面里出现文字 → **给文字加引号**。\n4. 官方示例都在 **2k 分辨率**下生成。\n"
+   ]
+  },
+  {
+   "id": 27,
+   "type": "MarkdownNote",
+   "pos": [
+    -820,
+    1050
+   ],
+   "size": [
+    760,
+    1500
+   ],
+   "flags": {},
+   "order": 26,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "## v17 · 提示词改造（按官方 12 个样例的真实分布重写）\n\n### 官方样例的两种写法（都试，别只信一种）\n\n**A · caption 式（主流，约 2/3 的样例）**\n```\nhigh-fashion editorial portrait of a young East Asian woman, short choppy platinum blonde bob\nwith heavy bangs, looking over her bare shoulder to the right, lips playfully pursed, wearing a\nstructured black top, delicate gold hoop earrings, warm skin tones, solid striking crimson red\nbackground, soft directional studio lighting, cinematic color palette, medium close-up shot\n```\n特征：**一个开头短语（媒介+主体）→ 逗号串属性 → 镜头/光收尾**，没有完整句子的主谓结构。\n\n**B · 视角式（适合大场面，statue 那条就是）**\n```\nAn extreme low-angle close-up captures a colossal, weathered stone and bronze guardian towering\nin a dark, cavernous ruin. The foreground is dominated by a massive circular shield... Cinematic\nshafts of light pierce the dusty gloom, highlighting the rough, aged textures...\n```\n特征：**\"<视角> captures/features <主体> towering in <环境>\" 开头**，第二句给前景/背景层次，\n最后给光与材质。**体量感靠这个句式最稳。**\n\n### 为什么你之前\"模型听不懂\"\n| 症状 | 真实原因 | 改法 |\n|---|---|---|\n| 我写的东西它当没看见 | 用了抽象名词（`terraced megastructure`、`arcology`）—— 模型词汇里没有这个\"物体类别\" | **翻成物理描述**：`a wall of stacked balconies four hundred metres tall` / `a cliff of arcades` |\n| 一堆概念挤在一句里 | 一个提示词只能有一个主体短语 | 只保留一个主体，其余降级成它的属性分句 |\n| 尺度老是塌 | 缺\"远处的东西很小\"这种锚 | 句尾加 `tiny silhouettes far below reading as dust` |\n| 材质塑料 | 只写了\"stone\"没说状态 | `weathered ashlar with rain streaks and salt bloom, dust on every ledge` |\n| 结构乱 | 并列了两个场景（城 + 峡谷 + 桥群） | 删到只剩一个，其它当背景层 |\n\n### 抽象词 → 物理描述 对照表（这条最有用）\n| 抽象 | 换成 |\n|---|---|\n| megastructure / arcology | `a wall / cliff / stack of <具体构件>` |\n| terraced | `stepped back in tiers, each tier set back from the one below` |\n| colossal | `four hundred metres tall`（给数字比给形容词有效） |\n| flying aqueduct | `a stone channel carried on arches between the towers` |\n| threaded through | `bridges and tubes passing through openings in the towers` |\n| dense | `every surface covered with <具体物>, no bare patch left` |\n| sci-fi | 删掉。科幻是\"推论\"，不是\"看得见的东西\" |\n\n### 三个可直接用的成品\n\n**① 晨光砂岩（英文 caption，已在框①）**\n```\ndocumentary architectural photograph of a colossal terraced megastructure city carved into a\nsandstone escarpment at first light, stacked arcades and flying aqueducts climbing thousands of\nvertical metres, splintered crystal glass towers erupting out of the cliff face, tram viaducts and\nferry landings threaded through the levels, five receding ridges half swallowed by layered\nmorning haze, tiny human silhouettes and cargo barges far below reading as dust, cold blue shadow\npooling in the chasms with warm gold raking the upper tiers, shot on a 24mm tilt-shift lens from a\nhigh plateau overlook at eye level, wide establishing composition, weathered sandstone ashlar with\nrain streaks and salt bloom, honest material response\n```\n\n**② 中文版（Qwen3-VL 中文原生，粘进框① 试试，往往更贴你的意思）**\n```\n纪实建筑摄影，一座嵌进砂岩断崖的巨型台地城市，清晨低角度侧光，层层拱廊与空中渡槽向上堆叠数千公尺，\n碎裂状的水晶玻璃塔从崖壁破出，缆车高架与渡口平台穿行其间，远处五道山脊被层叠晨雾半掩，\n崖底细小人影与货船小如尘埃，沟壑里积着冷蓝阴影、上层被暖金擦亮，24mm 移轴镜头，高台平视机位，\n广角全景构图，风化石材带雨痕与盐霜，真实材质响应\n```\n\n**③ 视角式（仰视压迫，体量最大）**\n```\nAn extreme low-angle shot captures a kilometre-deep arcology canyon from the plaza floor, sheer\ncliff faces of stacked habitation decks converging overhead until the sky is a bright cobalt slit.\nElevator shafts and transit tubes streak upward between them, every window lit warm from inside\nand spilling a little light onto wet concrete. Shot on a 14mm lens, verticals corrected, deep\nshadow detail retained, fine film grain, documentary architectural photography.\n```\n\n### 用法\n- 框① 换成品（英文或中文，**别混写**，混写两头都不讨好）。\n- 框② 只用来加\"一句小改动\"（`add light snow` / `at night`），空着最好。\n- 一次只改一处；改了没变化，说明那句话在模型看来是\"同义\"，换物理描述再试。\n"
+   ],
+   "title": "提示词怎么写（含官方样例分布 / 抽象词对照表 / 3 个成品）"
+  },
+  {
+   "id": 28,
+   "type": "ZuanfilmRetroLab",
+   "pos": [
+    960,
+    620
+   ],
+   "size": [
+    460,
+    900
+   ],
+   "flags": {},
+   "order": 27,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 30
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      31,
+      32
+     ]
+    },
+    {
+     "localized_name": "STRING",
+     "name": "STRING",
+     "type": "STRING",
+     "slot_index": 1,
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ZuanfilmRetroLab"
+   },
+   "widgets_values": [
+    "",
+    "",
+    0.18,
+    0.35,
+    0.12,
+    0.25,
+    8.0,
+    0.12,
+    0.62,
+    12.0,
+    "",
+    "",
+    "",
+    0.0,
+    0.09,
+    0.0,
+    "",
+    "",
+    "Soft Edge",
+    "Bottom",
+    0.0,
+    27,
+    "#C2AF8E",
+    1.0,
+    "#FF9959",
+    "",
+    "",
+    0.04,
+    30.0,
+    0.22,
+    0.65,
+    "portra_400",
+    0.0,
+    0.0,
+    25.0,
+    "Gaussian",
+    0.0,
+    73,
+    "randomize",
+    1.0,
+    "Additive",
+    0.0,
+    "Additive",
+    0.85,
+    ""
+   ],
+   "title": "⑩ Retrolab：portra_400 / anti_ai 25"
+  },
+  {
+   "id": 29,
+   "type": "MarkdownNote",
+   "pos": [
+    -820,
+    1450
+   ],
+   "size": [
+    760,
+    1100
+   ],
+   "flags": {},
+   "order": 28,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "## v19 · Retrolab 修好了（v18 的参数错位已修）\n\n**v18 为什么报错**：Retrolab 的前端 JS 会往参数列表里插 **10 个空占位**，\n所以\"按 schema 顺序排 35 个值\"会整体错位——服务端报 `vignette_feather, Additive`\n（把混合模式字符串塞进了浮点参数）。v19 用的是它**自带示例 workflow** 里的真实 45 位布局。\n\n**现在只用动 4 个**（其余都已固定）：\n| 参数 | 现在 | 什么时候改 |\n|---|---|---|\n| `anti_ai` | **25** | 唯一主力。15 克制 / 25 标准 / 40 强 / >60 变脏 |\n| `color_emulsion` | **portra_400** | `vision3_250d` 电影感 / `ektar_100` 脆亮 / `kodachrome_64` 复古 |\n| `grain_amount` | **0.18** | 嫌颗粒 → 0.10；要胶片扫描件感 → 0.35 |\n| `halation_amount` | **0.25** | 高光发闷 → 0.35；高光糊 → 0.15 |\n\n**别动的**：`solarization` / `mackie_lines` / `leak_exposure` 保持 0（那是\"坏胶片\"拟态），\n`noise_amount` 保持 0（颗粒已经有），`exposure` 保持 0。\n\n**和 Realism 三件套的关系**：那三个节点已旁路，光学/颗粒全部由 Retrolab 负责，\n不要同时开（双重 halation + 双重颗粒 = 灰 + 糊）。\n"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   23,
+   0,
+   "MODEL"
+  ],
+  [
+   2,
+   23,
+   0,
+   24,
+   0,
+   "MODEL"
+  ],
+  [
+   3,
+   24,
+   0,
+   10,
+   0,
+   "MODEL"
+  ],
+  [
+   4,
+   2,
+   0,
+   7,
+   1,
+   "CLIP"
+  ],
+  [
+   5,
+   2,
+   0,
+   25,
+   1,
+   "CLIP"
+  ],
+  [
+   6,
+   4,
+   0,
+   6,
+   0,
+   "STRING"
+  ],
+  [
+   7,
+   5,
+   0,
+   6,
+   1,
+   "STRING"
+  ],
+  [
+   8,
+   6,
+   0,
+   7,
+   0,
+   "STRING"
+  ],
+  [
+   9,
+   7,
+   0,
+   8,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   10,
+   7,
+   0,
+   10,
+   6,
+   "CONDITIONING"
+  ],
+  [
+   11,
+   8,
+   0,
+   10,
+   7,
+   "CONDITIONING"
+  ],
+  [
+   12,
+   9,
+   0,
+   10,
+   8,
+   "LATENT"
+  ],
+  [
+   13,
+   10,
+   0,
+   11,
+   0,
+   "LATENT"
+  ],
+  [
+   14,
+   11,
+   0,
+   12,
+   8,
+   "LATENT"
+  ],
+  [
+   15,
+   24,
+   0,
+   12,
+   0,
+   "MODEL"
+  ],
+  [
+   16,
+   7,
+   0,
+   12,
+   6,
+   "CONDITIONING"
+  ],
+  [
+   17,
+   8,
+   0,
+   12,
+   7,
+   "CONDITIONING"
+  ],
+  [
+   18,
+   12,
+   0,
+   13,
+   0,
+   "LATENT"
+  ],
+  [
+   19,
+   3,
+   0,
+   13,
+   1,
+   "VAE"
+  ],
+  [
+   20,
+   14,
+   0,
+   15,
+   0,
+   "UPSCALE_MODEL"
+  ],
+  [
+   21,
+   13,
+   0,
+   15,
+   1,
+   "IMAGE"
+  ],
+  [
+   22,
+   15,
+   0,
+   16,
+   0,
+   "IMAGE"
+  ],
+  [
+   23,
+   16,
+   0,
+   17,
+   0,
+   "IMAGE"
+  ],
+  [
+   24,
+   17,
+   0,
+   18,
+   0,
+   "IMAGE"
+  ],
+  [
+   25,
+   18,
+   0,
+   19,
+   0,
+   "IMAGE"
+  ],
+  [
+   26,
+   19,
+   0,
+   20,
+   0,
+   "IMAGE"
+  ],
+  [
+   29,
+   25,
+   0,
+   24,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   30,
+   17,
+   0,
+   28,
+   0,
+   "IMAGE"
+  ],
+  [
+   31,
+   28,
+   0,
+   21,
+   0,
+   "IMAGE"
+  ],
+  [
+   32,
+   28,
+   0,
+   22,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "① 模型 / 提示词（散文，不是关键词）",
+   "bounding": [
+    -1600,
+    -520,
+    760,
+    1700
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "② 官方采样：2048×1152 / 8 步 / cfg 1.0",
+   "bounding": [
+    -160,
+    -380,
+    1000,
+    1300
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "③ 解码 / 可选放大 / 真实感终局",
+   "bounding": [
+    920,
+    40,
+    520,
+    2100
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "④ 说明与提示词指南",
+   "bounding": [
+    -1600,
+    1000,
+    1520,
+    1150
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "⑤ 照片化：Retrolab（只动 anti_ai / 乳剂）",
+   "bounding": [
+    920,
+    560,
+    540,
+    1020
+   ],
+   "color": "#7a3b3b",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.7,
+   "offset": [
+    640,
+    380
+   ]
+  }
+ },
+ "version": 0.4
+}
